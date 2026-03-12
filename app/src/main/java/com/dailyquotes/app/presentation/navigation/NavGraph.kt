@@ -6,13 +6,11 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.dailyquotes.app.presentation.favorites.FavoritesScreen
-import com.dailyquotes.app.presentation.history.HistoryScreen
 import com.dailyquotes.app.presentation.home.HomeScreen
 
 sealed class Screen(val route: String) {
     object Home : Screen("home")
     object Favorites : Screen("favorites")
-    object History : Screen("history")
 }
 
 @Composable
@@ -31,9 +29,6 @@ fun NavGraph(
         }
         composable(Screen.Favorites.route) {
             FavoritesScreen()
-        }
-        composable(Screen.History.route) {
-            HistoryScreen()
         }
     }
 }

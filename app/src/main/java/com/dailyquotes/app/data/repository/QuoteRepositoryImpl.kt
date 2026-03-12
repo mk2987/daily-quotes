@@ -97,15 +97,6 @@ class QuoteRepositoryImpl @Inject constructor(
         }
     }
 
-    override fun getQuoteHistory(): Flow<List<Quote>> {
-        return quoteDao.getAllQuotesOrderedByDate().map { entities ->
-            entities.map { entity ->
-                val isFavorite = quoteDao.getFavoriteByQuoteId(entity.id) != null
-                entity.toDomain(isFavorite)
-            }
-        }
-    }
-
     override suspend fun getQuoteById(id: String): Quote? {
         val entity = quoteDao.getQuoteById(id) ?: return null
         val isFavorite = quoteDao.getFavoriteByQuoteId(id) != null

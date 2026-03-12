@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.List
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -93,21 +92,6 @@ fun MainScreen(
                     selected = currentDestination?.hierarchy?.any { it.route == Screen.Favorites.route } == true,
                     onClick = {
                         navController.navigate(Screen.Favorites.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    }
-                )
-
-                NavigationBarItem(
-                    icon = { Icon(Icons.Default.List, contentDescription = null) },
-                    label = { Text(stringResource(R.string.history_title)) },
-                    selected = currentDestination?.hierarchy?.any { it.route == Screen.History.route } == true,
-                    onClick = {
-                        navController.navigate(Screen.History.route) {
                             popUpTo(navController.graph.findStartDestination().id) {
                                 saveState = true
                             }

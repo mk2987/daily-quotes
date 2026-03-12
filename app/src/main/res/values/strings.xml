@@ -5,7 +5,6 @@
     <!-- Screen Titles -->
     <string name="home_title">Today\'s Quote</string>
     <string name="favorites_title">Favorites</string>
-    <string name="history_title">History</string>
 
     <!-- Buttons -->
     <string name="share_button">Share</string>
@@ -16,8 +15,7 @@
     <!-- Messages -->
     <string name="loading">Loading...</string>
     <string name="error_loading_quote">Failed to load quote</string>
-    <string name="no_favorites">No favorite quotes yet</string>
-    <string name="no_history">No quote history yet</string>
+    <string name="no_favorites">No favorite quotes yet\n\nTap the heart icon to save quotes you love!</string>
     <string name="quote_added_to_favorites">Added to favorites</string>
     <string name="quote_removed_from_favorites">Removed from favorites</string>
 
