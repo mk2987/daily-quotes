@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface QuoteRepository {
     suspend fun getDailyQuote(): Result<Quote>
+    suspend fun getRandomQuote(): Result<Quote>
     fun getFavoriteQuotes(): Flow<List<Quote>>
     suspend fun toggleFavorite(quote: Quote)
     fun getQuoteHistory(): Flow<List<Quote>>

@@ -10,7 +10,7 @@
     <!-- Buttons -->
     <string name="share_button">Share</string>
     <string name="favorite_button">Favorite</string>
-    <string name="refresh_button">Refresh</string>
+    <string name="refresh_button">New Quote</string>
     <string name="retry_button">Retry</string>
 
     <!-- Messages -->
@@ -34,5 +34,8 @@
     <string name="cd_share">Share quote</string>
     <string name="cd_favorite">Add to favorites</string>
     <string name="cd_unfavorite">Remove from favorites</string>
-    <string name="cd_refresh">Get new quote</string>
+    <string name="cd_refresh">Get a new random quote</string>
+
+    <!-- Instructions -->
+    <string name="swipe_hint">Swipe left or right for more quotes</string>
 </resources>

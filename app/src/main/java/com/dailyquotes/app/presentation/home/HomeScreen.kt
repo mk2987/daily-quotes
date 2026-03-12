@@ -1,5 +1,6 @@
 package com.dailyquotes.app.presentation.home
 
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -58,7 +60,22 @@ fun HomeScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .align(Alignment.Center),
+                        .align(Alignment.Center)
+                        .pointerInput(Unit) {
+                            detectHorizontalDragGestures { change, dragAmount ->
+                                change.consume()
+                                // Swipe threshold: 100px
+                                if (kotlin.math.abs(dragAmount) > 100) {
+                                    if (dragAmount > 0) {
+                                        // Swipe right
+                                        viewModel.onSwipeRight()
+                                    } else {
+                                        // Swipe left
+                                        viewModel.onSwipeLeft()
+                                    }
+                                }
+                            }
+                        },
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     QuoteCard(quote = state.quote)

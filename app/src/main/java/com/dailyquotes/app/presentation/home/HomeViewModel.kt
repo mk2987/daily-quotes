@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dailyquotes.app.domain.model.Quote
 import com.dailyquotes.app.domain.usecase.GetDailyQuoteUseCase
+import com.dailyquotes.app.domain.usecase.GetRandomQuoteUseCase
 import com.dailyquotes.app.domain.usecase.ShareQuoteUseCase
 import com.dailyquotes.app.domain.usecase.ToggleFavoriteUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -29,6 +30,7 @@ sealed class HomeEvent {
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val getDailyQuoteUseCase: GetDailyQuoteUseCase,
+    private val getRandomQuoteUseCase: GetRandomQuoteUseCase,
     private val toggleFavoriteUseCase: ToggleFavoriteUseCase,
     private val shareQuoteUseCase: ShareQuoteUseCase
 ) : ViewModel() {
@@ -85,8 +87,34 @@ class HomeViewModel @Inject constructor(
     }
 
     fun refresh() {
-        // For now, just reload the daily quote
-        // In a real app, you might want to force fetch a new quote
-        loadDailyQuote()
+        // Get a new random quote
+        loadRandomQuote()
+    }
+
+    fun loadRandomQuote() {
+        viewModelScope.launch {
+            _uiState.value = HomeUiState.Loading
+            val result = getRandomQuoteUseCase()
+            result.fold(
+                onSuccess = { quote ->
+                    _uiState.value = HomeUiState.Success(quote)
+                },
+                onFailure = { error ->
+                    _uiState.value = HomeUiState.Error(
+                        error.message ?: "Failed to load quote"
+                    )
+                }
+            )
+        }
+    }
+
+    fun onSwipeLeft() {
+        // Swipe left to get next quote
+        loadRandomQuote()
+    }
+
+    fun onSwipeRight() {
+        // Swipe right to get next quote (same behavior)
+        loadRandomQuote()
     }
 }

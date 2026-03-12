@@ -58,6 +58,26 @@ class QuoteRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun getRandomQuote(): Result<Quote> {
+        return try {
+            // Always fetch a new random quote (not cached)
+            val quote = try {
+                // Try API first
+                apiService.getRandomQuote().toDomain()
+            } catch (e: Exception) {
+                // Fallback to local quotes
+                fallbackQuotes.getRandomQuote()
+            }
+
+            // Check if it's a favorite
+            val isFavorite = quoteDao.getFavoriteByQuoteId(quote.id) != null
+
+            Result.success(quote.copy(isFavorite = isFavorite))
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     override fun getFavoriteQuotes(): Flow<List<Quote>> {
         return quoteDao.getFavoriteQuotes().map { entities ->
             entities.map { it.toDomain(isFavorite = true) }
