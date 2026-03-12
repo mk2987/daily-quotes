@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.List
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -103,7 +103,7 @@ fun MainScreen(
                 )
 
                 NavigationBarItem(
-                    icon = { Icon(Icons.Default.Schedule, contentDescription = null) },
+                    icon = { Icon(Icons.Default.List, contentDescription = null) },
                     label = { Text(stringResource(R.string.history_title)) },
                     selected = currentDestination?.hierarchy?.any { it.route == Screen.History.route } == true,
                     onClick = {
