@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Daily Quotes</string>
+
+    <!-- Screen Titles -->
+    <string name="home_title">Today\'s Quote</string>
+    <string name="favorites_title">Favorites</string>
+    <string name="history_title">History</string>
+
+    <!-- Buttons -->
+    <string name="share_button">Share</string>
+    <string name="favorite_button">Favorite</string>
+    <string name="refresh_button">Refresh</string>
+    <string name="retry_button">Retry</string>
+
+    <!-- Messages -->
+    <string name="loading">Loading...</string>
+    <string name="error_loading_quote">Failed to load quote</string>
+    <string name="no_favorites">No favorite quotes yet</string>
+    <string name="no_history">No quote history yet</string>
+    <string name="quote_added_to_favorites">Added to favorites</string>
+    <string name="quote_removed_from_favorites">Removed from favorites</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">Daily Quotes</string>
+    <string name="notification_channel_description">Daily inspirational quote notifications</string>
+    <string name="notification_title">Your Daily Quote</string>
+
+    <!-- Share -->
+    <string name="share_quote_format">"%s" - %s</string>
+    <string name="share_via">Share quote via</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_share">Share quote</string>
+    <string name="cd_favorite">Add to favorites</string>
+    <string name="cd_unfavorite">Remove from favorites</string>
+    <string name="cd_refresh">Get new quote</string>
+</resources>
