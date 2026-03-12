@@ -57,8 +57,18 @@ object FallbackQuotes {
         Quote("fallback_50", "The two most important days in your life are the day you are born and the day you find out why.", "Mark Twain", listOf("purpose"))
     )
 
-    fun getRandomQuote(): Quote {
-        return quotes[Random.nextInt(quotes.size)]
+    fun getRandomQuote(excludeIds: List<String> = emptyList()): Quote {
+        // Filter out recently shown quotes
+        val availableQuotes = if (excludeIds.isNotEmpty()) {
+            quotes.filter { it.id !in excludeIds }
+        } else {
+            quotes
+        }
+
+        // If all quotes are excluded, just return a random one anyway
+        val quotesToChooseFrom = if (availableQuotes.isEmpty()) quotes else availableQuotes
+
+        return quotesToChooseFrom[Random.nextInt(quotesToChooseFrom.size)]
     }
 
     fun getAllQuotes(): List<Quote> {

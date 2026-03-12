@@ -20,6 +20,10 @@ class QuoteRepositoryImpl @Inject constructor(
     private val fallbackQuotes: FallbackQuotes
 ) : QuoteRepository {
 
+    // Track recently shown quote IDs to avoid repetition
+    private val recentlyShownQuotes = mutableListOf<String>()
+    private val maxRecentQuotes = 20 // Remember last 20 quotes
+
     override suspend fun getDailyQuote(): Result<Quote> {
         return try {
             val today = DateUtils.getTodayTimestamp()
@@ -60,13 +64,26 @@ class QuoteRepositoryImpl @Inject constructor(
 
     override suspend fun getRandomQuote(): Result<Quote> {
         return try {
-            // Always fetch a new random quote (not cached)
-            val quote = try {
-                // Try API first
-                apiService.getRandomQuote().toDomain()
-            } catch (e: Exception) {
-                // Fallback to local quotes
-                fallbackQuotes.getRandomQuote()
+            var quote: Quote
+            var attempts = 0
+            val maxAttempts = 10
+
+            // Keep trying until we get a quote we haven't shown recently
+            do {
+                quote = try {
+                    // Try API first
+                    apiService.getRandomQuote().toDomain()
+                } catch (e: Exception) {
+                    // Fallback to local quotes, excluding recently shown
+                    fallbackQuotes.getRandomQuote(excludeIds = recentlyShownQuotes)
+                }
+                attempts++
+            } while (recentlyShownQuotes.contains(quote.id) && attempts < maxAttempts)
+
+            // Track this quote as recently shown
+            recentlyShownQuotes.add(quote.id)
+            if (recentlyShownQuotes.size > maxRecentQuotes) {
+                recentlyShownQuotes.removeAt(0) // Remove oldest
             }
 
             // Check if it's a favorite
